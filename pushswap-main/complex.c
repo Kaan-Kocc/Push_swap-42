@@ -6,29 +6,11 @@
 /*   By: kkoc <kkoc@student.42istanbul.com.tr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:13:01 by kkoc              #+#    #+#             */
-/*   Updated: 2026/12/02 16:22:31 by kkoc             ###   ########.fr       */
+/*   Updated: 2026/12/02 16:38:19 by kkoc             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
-
 #include "push_swap.h"
-
-static int	get_index(t_array *a, int val)
-{
-	int	i;
-	int	idx;
-
-	i = 0;
-	idx = 0;
-	while (i < a->size)
-	{
-		if (a->array[i] < val)
-			idx++;
-		i++;
-	}
-	return (idx);
-}
 
 static int	get_max_bits(int size)
 {
@@ -45,13 +27,11 @@ static int	get_max_bits(int size)
 static void	radix_bit_pass(t_stacks *s, int bit, int size)
 {
 	int	i;
-	int	idx;
 
 	i = 0;
 	while (i < size)
 	{
-		idx = get_index(&s->a, s->a.array[0]);
-		if (((idx >> bit) & 1) == 0)
+		if (((s->a.array[0] >> bit) & 1) == 0)
 			pb(s);
 		else
 			ra(s);

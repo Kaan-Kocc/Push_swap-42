@@ -6,23 +6,11 @@
 /*   By: kkoc <kkoc@student.42istanbul.com.tr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:13:22 by kkoc              #+#    #+#             */
-/*   Updated: 2026/12/02 16:22:19 by kkoc             ###   ########.fr       */
+/*   Updated: 2026/12/02 16:40:57 by kkoc             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "push_swap.h"
-
-void	handle_token(char *token, t_stacks *s, t_flags *flags, char **split)
-{
-	int	num;
-
-	if (parse_flag(token, flags))
-		return ;
-	if (!parse_int(token, &num))
-		err_exit(s, split);
-	append_a(s, num, split);
-}
 
 int	parse_flag(char *arg, t_flags *flags)
 {
@@ -67,6 +55,7 @@ static int	parse_int(char *str, int *out)
 	*out = (int)(res * sign);
 	return (1);
 }
+
 static int	is_duplicate(t_array *a, int num)
 {
 	int	i;
@@ -87,4 +76,15 @@ static void	append_a(t_stacks *s, int num, char **split)
 		err_exit(s, split);
 	s->a.array[s->a.size] = num;
 	s->a.size++;
+}
+
+void	handle_token(char *token, t_stacks *s, t_flags *flags, char **split)
+{
+	int	num;
+
+	if (parse_flag(token, flags))
+		return ;
+	if (!parse_int(token, &num))
+		err_exit(s, split);
+	append_a(s, num, split);
 }

@@ -6,27 +6,11 @@
 /*   By: kkoc <kkoc@student.42istanbul.com.tr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:13:10 by kkoc              #+#    #+#             */
-/*   Updated: 2026/12/02 16:22:23 by kkoc             ###   ########.fr       */
+/*   Updated: 2026/12/02 16:40:14 by kkoc             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-static int	get_rank(t_array *a, int val)
-{
-	int	i;
-	int	rank;
-
-	i = 0;
-	rank = 0;
-	while (i < a->size)
-	{
-		if (a->array[i] < val)
-			rank++;
-		i++;
-	}
-	return (rank);
-}
 
 static int	calc_chunk_size(int size)
 {
@@ -75,17 +59,15 @@ static void	push_chunks_to_b(t_stacks *s)
 {
 	int	limit;
 	int	chunk;
-	int	rank;
 
 	chunk = calc_chunk_size(s->a.size);
 	limit = chunk;
 	while (s->a.size > 0)
 	{
-		rank = get_rank(&s->a, s->a.array[0]);
-		if (rank < limit)
+		if (s->a.array[0] < limit)
 		{
 			pb(s);
-			if (s->b.size > 1 && get_rank(&s->b, s->b.array[0]) < limit - (chunk / 2))
+			if (s->b.size > 1 && s->b.array[0] < limit - (chunk / 2))
 				rb(s);
 			if (s->b.size >= limit)
 				limit += chunk;

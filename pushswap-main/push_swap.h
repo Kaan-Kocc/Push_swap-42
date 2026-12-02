@@ -6,7 +6,7 @@
 /*   By: kkoc <kkoc@student.42istanbul.com.tr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:13:43 by kkoc              #+#    #+#             */
-/*   Updated: 2026/12/02 16:22:15 by kkoc             ###   ########.fr       */
+/*   Updated: 2026/12/02 16:41:42 by kkoc             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,13 +73,13 @@ char	*ft_substr(char const *s, size_t start, size_t len);
 /* ft_split.c */
 char	**ft_split(char const *s, char c);
 
-/* normalize.c (new) */
-void	normalize(t_array *a);
+/* normalize.c */
+int		normalize(t_array *a);
 
-/* strategy.c (new) */
+/* strategy.c */
 void	run_strategy(t_stacks *s, t_flags *flags);
 
-/* bench.c (new) */
+/* bench.c */
 void	print_bench(t_stacks *s, t_flags *flags, double disorder);
 void	ft_putstr_fd(char *s, int fd);
 void	ft_putnbr_fd(long n, int fd);

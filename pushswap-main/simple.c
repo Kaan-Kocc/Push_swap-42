@@ -6,11 +6,9 @@
 /*   By: kkoc <kkoc@student.42istanbul.com.tr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:13:47 by kkoc              #+#    #+#             */
-/*   Updated: 2026/12/02 16:22:13 by kkoc             ###   ########.fr       */
+/*   Updated: 2026/12/02 16:41:53 by kkoc             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-
 
 #include "push_swap.h"
 
@@ -37,9 +35,8 @@ static void	sort_three(t_stacks *s)
 	arr = s->a.array;
 	if (s->a.size < 2 || is_sorted(&s->a))
 		return ;
-	if (s->a.size == 2)
-		return (sa(s));
-	if (arr[0] > arr[1] && arr[1] < arr[2] && arr[0] < arr[2])
+	if (s->a.size == 2
+		|| (arr[0] > arr[1] && arr[1] < arr[2] && arr[0] < arr[2]))
 		sa(s);
 	else if (arr[0] > arr[1] && arr[1] > arr[2])
 	{

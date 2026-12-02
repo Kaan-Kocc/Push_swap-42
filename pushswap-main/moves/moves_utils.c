@@ -6,7 +6,7 @@
 /*   By: kkoc <kkoc@student.42istanbul.com.tr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:12:38 by kkoc              #+#    #+#             */
-/*   Updated: 2026/12/02 16:22:45 by kkoc             ###   ########.fr       */
+/*   Updated: 2026/12/02 16:36:47 by kkoc             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,14 +22,17 @@ void	*ft_memmove(void *dest, const void *src, size_t n)
 		return (NULL);
 	p = (char *)dest;
 	s = (const char *)src;
+	i = 0;
 	if (s < p)
-		while (n > 0)
-			p[--n] = s[n];
+		while (n-- > 0)
+			p[n] = s[n];
 	else
 	{
-		i = 0;
 		while (i < n)
-			p[i] = s[i++];
+		{
+			p[i] = s[i];
+			i++;
+		}
 	}
 	return (dest);
 }
@@ -69,6 +72,7 @@ void	rotate(t_array *a)
 	ft_memmove(&a->array[0], &a->array[1], sizeof(int) * (a->size - 1));
 	a->array[a->size - 1] = tmp;
 }
+
 void	swap(t_array *a)
 {
 	int	tmp;

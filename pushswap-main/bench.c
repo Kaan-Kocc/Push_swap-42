@@ -6,34 +6,11 @@
 /*   By: kkoc <kkoc@student.42istanbul.com.tr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:05:28 by kkoc              #+#    #+#             */
-/*   Updated: 2026/12/02 16:22:34 by kkoc             ###   ########.fr       */
+/*   Updated: 2026/12/02 16:37:27 by kkoc             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
-
 #include "push_swap.h"
-
-void	ft_putstr_fd(char *s, int fd)
-{
-	if (s)
-		write(fd, s, ft_strlen(s));
-}
-
-void	ft_putnbr_fd(long n, int fd)
-{
-	char	c;
-
-	if (n < 0)
-	{
-		write(fd, "-", 1);
-		n = -n;
-	}
-	if (n >= 10)
-		ft_putnbr_fd(n / 10, fd);
-	c = '0' + (n % 10);
-	write(fd, &c, 1);
-}
 
 static void	print_percent(double d)
 {
@@ -77,12 +54,17 @@ static char	*strategy_name(int strategy)
 	return ("Adaptive");
 }
 
+static void	print_op(char *name, int count)
+{
+	ft_putstr_fd("[bench] ", 2);
+	ft_putstr_fd(name, 2);
+	ft_putstr_fd(": ", 2);
+	ft_putnbr_fd(count, 2);
+	ft_putstr_fd("\n", 2);
+}
+
 void	print_bench(t_stacks *s, t_flags *flags, double disorder)
 {
-	static char	*names[OP_COUNT] = {"sa", "sb", "ss", "pa", "pb", "ra",
-		"rb", "rr", "rra", "rrb", "rrr"};
-	int			i;
-
 	if (!flags->bench)
 		return ;
 	ft_putstr_fd("[bench] disorder: ", 2);
@@ -93,13 +75,16 @@ void	print_bench(t_stacks *s, t_flags *flags, double disorder)
 	ft_putstr_fd(complexity_of(flags->strategy, disorder), 2);
 	ft_putstr_fd("\n[bench] total_ops: ", 2);
 	ft_putnbr_fd(s->total, 2);
-	i = 0;
-	while (i < OP_COUNT)
-	{
-		ft_putstr_fd("\n[bench] ", 2);
-		ft_putstr_fd(names[i], 2);
-		ft_putstr_fd(": ", 2);
-		ft_putnbr_fd(s->ops[i++], 2);
-	}
 	ft_putstr_fd("\n", 2);
+	print_op("sa", s->ops[OP_SA]);
+	print_op("sb", s->ops[OP_SB]);
+	print_op("ss", s->ops[OP_SS]);
+	print_op("pa", s->ops[OP_PA]);
+	print_op("pb", s->ops[OP_PB]);
+	print_op("ra", s->ops[OP_RA]);
+	print_op("rb", s->ops[OP_RB]);
+	print_op("rr", s->ops[OP_RR]);
+	print_op("rra", s->ops[OP_RRA]);
+	print_op("rrb", s->ops[OP_RRB]);
+	print_op("rrr", s->ops[OP_RRR]);
 }

@@ -6,12 +6,11 @@
 /*   By: kkoc <kkoc@student.42istanbul.com.tr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:12:57 by kkoc              #+#    #+#             */
-/*   Updated: 2026/12/02 16:22:37 by kkoc             ###   ########.fr       */
+/*   Updated: 2026/12/02 16:37:03 by kkoc             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
-#include  "push_swap.h"
+#include "push_swap.h"
 
 void	free_split(char **split)
 {
