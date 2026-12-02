@@ -6,7 +6,7 @@
 /*   By: kkoc <kkoc@student.42istanbul.com.tr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:13:43 by kkoc              #+#    #+#             */
-/*   Updated: 2026/12/02 16:41:42 by kkoc             ###   ########.fr       */
+/*   Updated: 2026/12/02 16:57:06 by kkoc             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,66 +56,52 @@ typedef struct s_stacks
 	int		total;
 }	t_stacks;
 
-/* arg.c */
 void	free_split(char **split);
 void	parse_args(int ac, char **av, t_stacks *s, t_flags *flags);
 void	err_exit(t_stacks *s, char **split);
 
-/* pars.c  */
 void	handle_token(char *token, t_stacks *s, t_flags *flags, char **split);
 int		parse_flag(char *arg, t_flags *flags);
 
-/* push_swap_utils.c */
 int		ft_strlen(char *str);
 int		ft_strcmp(char *str1, char *str2);
 char	*ft_substr(char const *s, size_t start, size_t len);
-
-/* ft_split.c */
-char	**ft_split(char const *s, char c);
-
-/* normalize.c */
-int		normalize(t_array *a);
-
-/* strategy.c */
-void	run_strategy(t_stacks *s, t_flags *flags);
-
-/* bench.c */
-void	print_bench(t_stacks *s, t_flags *flags, double disorder);
 void	ft_putstr_fd(char *s, int fd);
 void	ft_putnbr_fd(long n, int fd);
 
-/* order.c */
+char	**ft_split(char const *s, char c);
+
+int		normalize(t_array *a);
+
+void	run_strategy(t_stacks *s, t_flags *flags);
+
+void	print_bench(t_stacks *s, t_flags *flags, double disorder);
+
 int		is_sorted(t_array *a);
 double	compute_disorder(t_array *a);
 void	sort_adaptive(t_stacks *s);
 
-/* sorting algorithms */
 void	sort_simple(t_stacks *s);
 void	sort_medium(t_stacks *s);
 void	sort_complex(t_stacks *s);
 
-/* moves/moves_utils.c */
 void	*ft_memmove(void *dest, const void *src, size_t n);
 void	display_move(t_stacks *s, int count, char *move);
 void	push(t_array *dst, t_array *src);
 void	rotate(t_array *a);
 void	swap(t_array *a);
 
-/* moves/swaps.c */
 void	sa(t_stacks *s);
 void	sb(t_stacks *s);
 void	ss(t_stacks *s);
 
-/* moves/pushes.c */
 void	pa(t_stacks *s);
 void	pb(t_stacks *s);
 
-/* moves/rotates.c */
 void	ra(t_stacks *s);
 void	rb(t_stacks *s);
 void	rr(t_stacks *s);
 
-/* moves/reverse_rotates.c */
 void	rra(t_stacks *s);
 void	rrb(t_stacks *s);
 void	rrr(t_stacks *s);
