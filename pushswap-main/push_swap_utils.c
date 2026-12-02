@@ -6,7 +6,7 @@
 /*   By: kkoc <kkoc@student.42istanbul.com.tr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:13:38 by kkoc              #+#    #+#             */
-/*   Updated: 2026/12/02 10:13:38 by kkoc             ###   ########.fr       */
+/*   Updated: 2026/12/02 11:12:05 by kkoc             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,50 +33,20 @@ int	ft_strcmp(char *str1, char *str2)
 		i++;
 	return ((unsigned char)str1[i] - (unsigned char)str2[i]);
 }
-
-char	*ft_strjoin_with_space(char *str1, char *str2)
+char	*ft_substr(char const *s, size_t start, size_t len)
 {
-	char	*result;
-	int		i;
-	int		j;
+	char	*sub;
+	size_t	i;
 
-	result = malloc(ft_strlen(str1) + ft_strlen(str2) + 2);
-	if (!result)
-	{
-		free(str1);
+	sub = malloc(len + 1);
+	if (!sub)
 		return (NULL);
-	}
-	i = -1;
-	while (str1[++i])
-		result[i] = str1[i];
-	result[i++] = ' ';
-	j = 0;
-	while (str2[j])
-		result[i++] = str2[j++];
-	result[i] = '\0';
-	free(str1);
-	return (result);
-}
-
-void	free_splitted_result(char **str)
-{
-	int	i;
-
-	if (!str)
-		return ;
 	i = 0;
-	while (str[i])
-		free(str[i++]);
-	free(str);
-}
-
-int	is_empty(char *s)
-{
-	while (*s)
+	while (i < len)
 	{
-		if (*s != ' ')
-			return (0);
-		s++;
+		sub[i] = s[start + i];
+		i++;
 	}
-	return (1);
+	sub[len] = '\0';
+	return (sub);
 }

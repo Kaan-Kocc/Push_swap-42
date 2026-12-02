@@ -13,7 +13,7 @@
 
 #include "push_swap.h"
 
-static void	handle_token(char *token, t_stacks *s, t_flags *flags, char **split)
+void	handle_token(char *token, t_stacks *s, t_flags *flags, char **split)
 {
 	int	num;
 
