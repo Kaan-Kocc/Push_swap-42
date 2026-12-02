@@ -208,9 +208,15 @@ moves/            the eleven operations
 ```
 
 ## Contributions
-
-- kkoc: <describe what you did>
-- hingenc: <describe what your partner did>
+ 
+- kkoc: worked together with hingenc on every part of the project: the design
+  of the strategies, the implementation (parsing and error handling, the
+  eleven operations, the simple, medium, complex and adaptive strategies, the
+  benchmark mode), the testing and this documentation.
+- hingenc: worked together with kkoc on every part of the project: the design
+  of the strategies, the implementation (parsing and error handling, the
+  eleven operations, the simple, medium, complex and adaptive strategies, the
+  benchmark mode), the testing and this documentation.
 
 ## Resources
 
@@ -218,22 +224,18 @@ moves/            the eleven operations
 - The push_swap subject (version 1.2).
 ### Use of AI
 
-kkoc used an AI assistant (Claude, by Anthropic) during the project. It was
-used for the following tasks:
-
-- Reviewing the code against the subject and the Norm, and finding compile
-  errors and bugs (for example the order of function definitions in the
-  parser, the undefined behavior in `ft_memmove`, and the size of the stacks
-  when the numbers are given in one quoted argument).
-- Writing the `Makefile`, the prototypes in `push_swap.h`, `normalize.c`
-  (replacing the values by their ranks), `strategy.c` and the first version of
-  `bench.c`, and adapting the `--bench` output to the format of the subject.
-- Writing throw-away test scripts: a checker that replays the printed
-  operations on the input, random and edge-case tests, and valgrind and
-  AddressSanitizer runs. These scripts are not part of the repository.
-- Comparing a third-party tester with the subject, and drafting this README.
-
-The original parser, the eleven operations, the simple, medium and complex
-strategies and the disorder-based selection were written by us before the
-code was reviewed. We reviewed the AI-assisted changes, tested them, and can
-explain every part of the code.
+We used an AI assistant (Claude, by Anthropic). It helped us with:
+ 
+- **Resources and algorithms:** the list of general references above, the
+  written explanation of the algorithms and of their complexity, and the idea
+  of replacing the values by their ranks once (`normalize.c`), which the
+  strategies rely on.
+- **The benchmark mode:** writing `bench.c` and adapting its output to the
+  format of the subject.
+- **Build and fixes:** the `Makefile`, the prototypes in `push_swap.h`,
+  `strategy.c`, and fixing the compile errors and bugs found during the review
+  (the order of function definitions in the parser, undefined behavior in
+  `ft_memmove`, the size of the stacks for quoted arguments, Norm violations).
+- **Testing:** throw-away scripts that replay the printed operations, random
+  tests, and valgrind and AddressSanitizer runs (these scripts are not part of
+  the repository), and a draft of this README.
