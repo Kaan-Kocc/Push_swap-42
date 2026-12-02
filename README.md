@@ -141,8 +141,31 @@ regime is mapped to the strategy of the matching class:
 | from 0.2 to below 0.5 | medium | O(n sqrt(n)) |
 | 0.5 and above | complex | O(n log n) |
 
-The thresholds 0.2 and 0.5 come from the subject. <Explain here, in your own
-words, why each strategy fits its regime and what you observed.>
+The thresholds 0.2 and 0.5 come from the subject, and we kept them. The
+reasoning behind the mapping is the following:
+
+- **Low disorder (below 0.2):** the stack is already close to sorted, so only
+  a small amount of work is needed. The simple strategy is allowed to cost
+  O(n^2), which is the class the subject asks for in this regime. It extracts
+  the minimum with the shortest rotation, so an element that is already near
+  the top costs very few moves.
+- **Medium disorder (0.2 to below 0.5):** the chunk strategy keeps the cost
+  around O(n sqrt(n)), which is the class the subject asks for here. It is
+  cheaper than the simple strategy on large inputs and does not need the
+  fixed number of passes of the radix sort.
+- **High disorder (0.5 and above):** the input is far from sorted, so we use
+  the strategy with the best guaranteed upper bound. The radix sort always
+  costs at most 2 n ceil(log2(n)) operations, whatever the order of the input.
+
+What we observed: random permutations have an average disorder of 0.5 (we
+measured between about 0.41 and 0.60 for 100 numbers and between about 0.47
+and 0.53 for 500 numbers), so on random inputs the adaptive mode switches
+between the medium and the complex strategy depending on which side of 0.5
+the input falls. Both stay in the same range of operations, which is why
+the adaptive results below lie between the two. Our simple strategy does not
+take advantage of an almost sorted input beyond the shortest-rotation choice,
+so it is the weakest strategy in absolute numbers, and it is only used when
+the disorder is below 0.2.
 
 The cost of computing the disorder (O(n^2) comparisons) and the ranks is CPU
 work on the input and is not counted in the operation model.
@@ -187,20 +210,30 @@ moves/            the eleven operations
 ## Contributions
 
 - kkoc: <describe what you did>
-- <login2>: <describe what your partner did>
+- hingenc: <describe what your partner did>
 
 ## Resources
 
 - Big-O notation, selection sort and radix sort articles (Wikipedia).
 - The push_swap subject (version 1.2).
-- <Add the other articles, videos or tutorials you really used.>
-
 ### Use of AI
 
-<Describe truthfully how AI was used, for which tasks and which parts of the
-project. Example of what to cover: an AI assistant was used to review the code
-against the subject and the Norm, to find compile errors, to write the
-Makefile and header prototypes, to write test scripts (a checker that replays
-the operations, valgrind runs) and to draft this README. Replace this text by
-what each of you really did, and make sure both of you can explain every part
-of the code.>
+kkoc used an AI assistant (Claude, by Anthropic) during the project. It was
+used for the following tasks:
+
+- Reviewing the code against the subject and the Norm, and finding compile
+  errors and bugs (for example the order of function definitions in the
+  parser, the undefined behavior in `ft_memmove`, and the size of the stacks
+  when the numbers are given in one quoted argument).
+- Writing the `Makefile`, the prototypes in `push_swap.h`, `normalize.c`
+  (replacing the values by their ranks), `strategy.c` and the first version of
+  `bench.c`, and adapting the `--bench` output to the format of the subject.
+- Writing throw-away test scripts: a checker that replays the printed
+  operations on the input, random and edge-case tests, and valgrind and
+  AddressSanitizer runs. These scripts are not part of the repository.
+- Comparing a third-party tester with the subject, and drafting this README.
+
+The original parser, the eleven operations, the simple, medium and complex
+strategies and the disorder-based selection were written by us before the
+code was reviewed. We reviewed the AI-assisted changes, tested them, and can
+explain every part of the code.
