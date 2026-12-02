@@ -6,7 +6,7 @@
 /*   By: kkoc <kkoc@student.42istanbul.com.tr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:13:43 by kkoc              #+#    #+#             */
-/*   Updated: 2026/12/02 16:57:06 by kkoc             ###   ########.fr       */
+/*   Updated: 2026/12/02 17:09:01 by kkoc             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 
 # include <stdlib.h>
 # include <unistd.h>
-# include <stdio.h>
 
 # define STRAT_ADAPTIVE 0
 # define STRAT_SIMPLE   1
