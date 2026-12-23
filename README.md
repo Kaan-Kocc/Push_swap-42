@@ -1,7 +1,7 @@
 *This project has been created as part of the 42 curriculum by kkoc, hingenc.*
 
 <p align="center">
-  <img src="assets/logo.svg" alt="push_swap logo" width="260">
+  <img src="assets/logo.png" alt="push_swap logo" width="320">
 </p>
 
 <p align="center"><i>Sort a stack of integers with two stacks and the fewest moves possible.</i></p>
@@ -256,7 +256,7 @@ push_swap-42/
 ├── push_swap_utils.c    helper functions
 ├── ft_split.c
 ├── moves/               the eleven operations
-└── assets/logo.svg
+└── assets/logo.png
 ```
 
 ## Contributions
